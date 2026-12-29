@@ -1,0 +1,221 @@
+{
+  "default_preset": "official-full",
+  "presets": [
+    {
+      "id": "official-full",
+      "description": "Official INT8 ConvRot FL2VA + Ref2VA (20 steps, 480P/768P, up to 15s)",
+      "supported_resolutions": ["480P", "768P"],
+      "max_duration": 15,
+      "min_vram_mib": 20000,
+      "sigma_shift": {
+        "video": 12.0,
+        "audio": 3.0
+      },
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shared_assets": {
+        "clip": {
+          "dest": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+        },
+        "video_vae": {
+          "dest": "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/vae/minimax_h3_video_vae_int8_convrot.safetensors"
+        },
+        "audio_vae": {
+          "dest": "vae/minimax_h3_audio_vae_fp32.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/vae/minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "partitions": {
+        "fl2va": {
+          "enabled": true,
+          "unet": {
+            "dest": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "source": "hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+          },
+          "steps": 20,
+          "loras": []
+        },
+        "ref2va": {
+          "enabled": true,
+          "unet": {
+            "dest": "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "source": "hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+          },
+          "steps": 20,
+          "loras": []
+        }
+      }
+    },
+    {
+      "id": "official-fl2va-only",
+      "description": "Official INT8 ConvRot FL2VA only (half download time; T2VA/FL2VA only, Ref2VA rejected)",
+      "supported_resolutions": ["480P", "768P"],
+      "max_duration": 15,
+      "min_vram_mib": 20000,
+      "sigma_shift": {
+        "video": 12.0,
+        "audio": 3.0
+      },
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shared_assets": {
+        "clip": {
+          "dest": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+        },
+        "video_vae": {
+          "dest": "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/vae/minimax_h3_video_vae_int8_convrot.safetensors"
+        },
+        "audio_vae": {
+          "dest": "vae/minimax_h3_audio_vae_fp32.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/vae/minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "partitions": {
+        "fl2va": {
+          "enabled": true,
+          "unet": {
+            "dest": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "source": "hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+          },
+          "steps": 20,
+          "loras": []
+        },
+        "ref2va": {
+          "enabled": false
+        }
+      }
+    },
+    {
+      "id": "official-turbo",
+      "description": "Official INT8 ConvRot FL2VA + Ref2VA with Turbo LoRAs (8 steps FL2VA, 4 steps Ref2VA)",
+      "supported_resolutions": ["480P", "768P"],
+      "max_duration": 15,
+      "min_vram_mib": 20000,
+      "sigma_shift": {
+        "video": 12.0,
+        "audio": 3.0
+      },
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shared_assets": {
+        "clip": {
+          "dest": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+        },
+        "video_vae": {
+          "dest": "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/vae/minimax_h3_video_vae_int8_convrot.safetensors"
+        },
+        "audio_vae": {
+          "dest": "vae/minimax_h3_audio_vae_fp32.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/vae/minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "partitions": {
+        "fl2va": {
+          "enabled": true,
+          "unet": {
+            "dest": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "source": "hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+          },
+          "steps": 8,
+          "loras": [
+            {
+              "dest": "loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+              "source": "hf://Comfy-Org/MiniMax-H3/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+              "strength": 1.0
+            }
+          ]
+        },
+        "ref2va": {
+          "enabled": true,
+          "unet": {
+            "dest": "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "source": "hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+          },
+          "steps": 4,
+          "loras": [
+            {
+              "dest": "loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+              "source": "hf://Comfy-Org/MiniMax-H3/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+              "strength": 1.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "anime2d-turbo",
+      "description": "FL2VA + Ref2VA with official Turbo LoRAs and Anime 2D Style LoRA (0.9 FL2VA / 0.75 Ref2VA)",
+      "supported_resolutions": ["480P", "768P"],
+      "max_duration": 15,
+      "min_vram_mib": 20000,
+      "sigma_shift": {
+        "video": 12.0,
+        "audio": 3.0
+      },
+      "sampler": "res_multistep",
+      "scheduler": "simple",
+      "shared_assets": {
+        "clip": {
+          "dest": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors"
+        },
+        "video_vae": {
+          "dest": "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/vae/minimax_h3_video_vae_int8_convrot.safetensors"
+        },
+        "audio_vae": {
+          "dest": "vae/minimax_h3_audio_vae_fp32.safetensors",
+          "source": "hf://Comfy-Org/MiniMax-H3/vae/minimax_h3_audio_vae_fp32.safetensors"
+        }
+      },
+      "partitions": {
+        "fl2va": {
+          "enabled": true,
+          "unet": {
+            "dest": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+            "source": "hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors"
+          },
+          "steps": 8,
+          "loras": [
+            {
+              "dest": "loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+              "source": "hf://Comfy-Org/MiniMax-H3/loras/minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+              "strength": 1.0
+            },
+            {
+              "dest": "loras/anime_anime2d_h3_v1_anime2d_h3_v1.safetensors",
+              "source": "hf://akhaliq/MiniMax-H3-Anime-2D-Style-LoRA/checkpoints/anime_anime2d_h3_v1_anime2d_h3_v1.safetensors",
+              "strength": 0.9
+            }
+          ]
+        },
+        "ref2va": {
+          "enabled": true,
+          "unet": {
+            "dest": "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+            "source": "hf://Comfy-Org/MiniMax-H3/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+          },
+          "steps": 4,
+          "loras": [
+            {
+              "dest": "loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+              "source": "hf://Comfy-Org/MiniMax-H3/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+              "strength": 1.0
+            },
+            {
+              "dest": "loras/anime_anime2d_h3_v1_anime2d_h3_v1.safetensors",
+              "source": "hf://akhaliq/MiniMax-H3-Anime-2D-Style-LoRA/checkpoints/anime_anime2d_h3_v1_anime2d_h3_v1.safetensors",
+              "strength": 0.75
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
